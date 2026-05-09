@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIあそ部 | “見るだけ”の毎日を、“動ける毎日”に変える。</title>
+  <meta name="description" content="AIあそ部は、AIを使えるようになるための実践コミュニティです。月2回のオンライン勉強会、質問チャット、アーカイブで、AI活用が自然に続く環境をつくります。">
+  <meta property="og:title" content="AIあそ部 | “見るだけ”の毎日を、“動ける毎日”に変える。">
+  <meta property="og:description" content="AIを学びたいのに、見るだけで止まっているあなたへ。一人で抱えないAI実践コミュニティ。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-generated.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111827;
+      --text: #36424c;
+      --muted: #6c7882;
+      --line: #dce6e4;
+      --paper: #fffdf8;
+      --white: #ffffff;
+      --teal: #00a99d;
+      --teal-dark: #007f79;
+      --yellow: #ffd84d;
+      --coral: #ff6b5f;
+      --coral-dark: #df4f43;
+      --green-soft: #e9f8f3;
+      --blue-soft: #eef7ff;
+      --red-soft: #fff0ef;
+      --shadow: 0 18px 44px rgba(17, 24, 39, .11);
+      --hard-shadow: 7px 7px 0 rgba(17, 24, 39, .1);
+      --radius: 8px;
+      --font: "Noto Sans JP", system-ui, sans-serif;
+      --display: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(17, 24, 39, .035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(17, 24, 39, .035) 1px, transparent 1px),
+        #eef4f2;
+      background-size: 34px 34px;
+      font-family: var(--font);
+      line-height: 1.85;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; }
+    p, h1, h2, h3 { margin: 0; }
+    p { color: var(--text); }
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.18;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 0 0 1px rgba(17, 24, 39, .08), 0 28px 90px rgba(17, 24, 39, .15);
+      overflow: hidden;
+    }
+
+    .section {
+      position: relative;
+      padding: 68px 16px;
+      overflow: hidden;
+    }
+
+    .section.white {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(0, 169, 157, .12), transparent 34%),
+        linear-gradient(180deg, #fffaf0 0%, #fffdf8 100%);
+    }
+    .section.soft {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255, 216, 77, .25), transparent 32%),
+        linear-gradient(180deg, #eafbf7 0%, #f7fffc 100%);
+    }
+    .section.dark {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 8%, rgba(255, 216, 77, .3), transparent 28%),
+        radial-gradient(circle at 90% 16%, rgba(0, 169, 157, .46), transparent 30%),
+        var(--ink);
+    }
+
+    .hero {
+      padding: 0 16px 72px;
+      background:
+        radial-gradient(circle at 20% 9%, rgba(255, 216, 77, .52), transparent 31%),
+        radial-gradient(circle at 90% 8%, rgba(0, 169, 157, .28), transparent 28%),
+        linear-gradient(180deg, #fffdf8 0%, #f4fbf8 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 rgba(0, 169, 157, .18);
+    }
+
+    .badge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 5px rgba(255, 107, 95, .16);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 9vw, 60px);
+      line-height: 1.05;
+    }
+
+    .hero h1 .line {
+      display: block;
+    }
+
+    .marker {
+      background: linear-gradient(transparent 61%, var(--yellow) 61%);
+      padding-inline: .02em;
+    }
+
+    .hero-lead {
+      margin-top: 18px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.82;
+    }
+
+    .hero-copy {
+      margin-top: 18px;
+      padding: 16px;
+      border: 2px solid rgba(17, 24, 39, .12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--hard-shadow);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-copy strong { color: var(--ink); }
+
+    .hero-visual {
+      position: relative;
+      margin: 26px auto 0;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 11px 11px 0 rgba(0, 169, 157, .2), var(--shadow);
+      overflow: hidden;
+      transform: rotate(-1deg);
+    }
+
+    .visual-led .hero-visual {
+      order: -1;
+      margin-top: 0;
+      margin-bottom: 26px;
+      transform: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255, 216, 77, .18), transparent 34%),
+        linear-gradient(135deg, #111827 0%, #18343c 62%, #007f79 100%);
+      color: var(--white);
+      box-shadow: 10px 10px 0 rgba(255, 216, 77, .28), 0 22px 44px rgba(17, 24, 39, .22);
+    }
+
+    .hero.visual-led h1 {
+      font-size: clamp(24px, 6.5vw, 40px);
+      line-height: 1.28;
+    }
+
+    .hero-content .hero-lead {
+      color: rgba(255, 255, 255, .86);
+    }
+
+    .hero-content .hero-copy {
+      border-color: rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .9);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, .18);
+    }
+
+    .hero-content .trust-row {
+      color: rgba(255, 255, 255, .84);
+    }
+
+    .hero-content .trust-row span {
+      border-color: rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .hero-content .scroll-cue {
+      color: var(--yellow);
+    }
+
+    .hero-content .scroll-cue i {
+      background: var(--yellow);
+    }
+
+    .hero-visual::after {
+      content: "AIあそ部";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, .18);
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 62px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 9px 0 #bd4038, 0 18px 34px rgba(255, 107, 95, .24);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.58), transparent);
+      transform: translateX(-120%);
+      transition: transform .65s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 0 #bd4038, 0 24px 44px rgba(255, 107, 95, .28);
+    }
+
+    .cta:hover::after { transform: translateX(120%); }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .trust-row span {
+      padding: 5px 9px;
+      border: 1px solid rgba(17, 24, 39, .1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .8);
+    }
+
+    .scroll-cue {
+      display: grid;
+      place-items: center;
+      gap: 6px;
+      margin-top: 26px;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .scroll-cue i {
+      display: block;
+      width: 1px;
+      height: 34px;
+      background: var(--teal);
+      transform-origin: top;
+      animation: cue 1.6s ease-in-out infinite;
+    }
+
+    @keyframes cue {
+      0%, 100% { transform: scaleY(.35); opacity: .45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+    }
+
+    .section h2 {
+      font-size: clamp(30px, 9vw, 42px);
+    }
+
+    .lead {
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.85;
+    }
+
+    .section-image {
+      margin-top: 26px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--hard-shadow), var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-image.tilt-left { transform: rotate(-1.2deg); }
+    .section-image.tilt-right { transform: rotate(1.1deg); }
+
+    .note-box {
+      margin-top: 22px;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--hard-shadow);
+      font-weight: 800;
+    }
+
+    .visual-section .section-image,
+    .visual-section .final-visual {
+      margin-top: 0;
+    }
+
+    .support-copy {
+      margin-top: 22px;
+      padding: 20px 18px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, var(--teal) 0 7px, transparent 7px),
+        radial-gradient(circle at 100% 0%, rgba(255, 216, 77, .45), transparent 30%),
+        linear-gradient(135deg, #fff3b0 0%, #fffdf8 58%, #e8fff9 100%);
+      box-shadow: 9px 9px 0 rgba(0, 169, 157, .18), var(--shadow);
+    }
+
+    .section.soft .support-copy {
+      background:
+        linear-gradient(90deg, var(--coral) 0 7px, transparent 7px),
+        radial-gradient(circle at 100% 0%, rgba(0, 169, 157, .22), transparent 34%),
+        linear-gradient(135deg, #e0fff8 0%, #ffffff 62%, #fff5bd 100%);
+      box-shadow: 9px 9px 0 rgba(255, 216, 77, .48), var(--shadow);
+    }
+
+    .support-copy h2 {
+      font-size: clamp(23px, 6.4vw, 34px);
+      color: var(--ink);
+    }
+
+    .support-copy .lead {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .micro-copy {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.65;
+    }
+
+    .visual-cta {
+      margin-top: 18px;
+    }
+
+    .price-mini {
+      margin-top: 20px;
+      padding: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 9px 9px 0 var(--yellow), var(--shadow);
+      text-align: center;
+    }
+
+    .price-mini .price {
+      margin-top: 6px;
+      font-size: 38px;
+    }
+
+    .wall-list,
+    .feature-list,
+    .voice-list,
+    .flow-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .card {
+      position: relative;
+      padding: 17px;
+      border: 2px solid rgba(17, 24, 39, .13);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 12px 24px rgba(17, 24, 39, .06);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    .solution-panel {
+      margin-top: 26px;
+      padding: 24px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 216, 77, .42), transparent 34%),
+        var(--white);
+      box-shadow: var(--hard-shadow), var(--shadow);
+      text-align: center;
+    }
+
+    .solution-panel .big {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.32;
+    }
+
+    .comparison {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .compare-card {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(17, 24, 39, .12);
+      background: var(--white);
+    }
+
+    .compare-card.before { background: var(--red-soft); }
+    .compare-card.after { background: #ecfff9; border-color: rgba(0, 169, 157, .34); }
+    .compare-card h3 { margin-bottom: 11px; font-size: 21px; }
+
+    .check-list {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 7px;
+      align-items: start;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      color: var(--white);
+      background: var(--teal);
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .check-list.ng li::before {
+      content: "×";
+      background: var(--coral);
+    }
+
+    .price-card {
+      margin-top: 26px;
+      padding: 24px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 9px 9px 0 var(--yellow), var(--shadow);
+      text-align: center;
+    }
+
+    .price-card .label {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .price {
+      margin-top: 10px;
+      font-family: var(--display);
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .price small {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .limited {
+      margin-top: 18px;
+      padding: 13px;
+      border: 2px solid var(--coral);
+      border-radius: var(--radius);
+      background: var(--red-soft);
+      color: var(--coral-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .faq {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .faq-item {
+      border: 2px solid rgba(17, 24, 39, .12);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .faq-question span:last-child {
+      display: grid;
+      place-items: center;
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--yellow);
+      transition: transform .2s ease;
+    }
+
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 16px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .dark p, .dark .lead { color: rgba(255, 255, 255, .84); }
+    .dark .eyebrow { color: var(--yellow); }
+    .dark .support-copy h2 { color: var(--ink); }
+    .dark .support-copy p,
+    .dark .support-copy .lead { color: var(--text); }
+    .dark .support-copy .eyebrow { color: var(--teal-dark); }
+
+    .final-visual {
+      margin-top: 26px;
+      border: 3px solid rgba(255, 255, 255, .9);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 10px 10px 0 rgba(255, 216, 77, .26), 0 22px 48px rgba(0, 0, 0, .28);
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      z-index: 90;
+      width: min(calc(100% - 24px), 446px);
+      transform: translate(-50%, 120%);
+      transition: transform .3s ease;
+    }
+
+    .sticky-cta.show { transform: translate(-50%, 0); }
+
+    .sticky-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px 9px 14px;
+      border: 2px solid rgba(17, 24, 39, .18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 16px 44px rgba(17, 24, 39, .2);
+      backdrop-filter: blur(18px);
+    }
+
+    .sticky-copy {
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .sticky-copy b {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 13px;
+    }
+
+    .sticky-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--coral);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding: 34px 16px 108px;
+      background: #0b1117;
+      color: rgba(255, 255, 255, .66);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 760px) {
+      .page { width: min(100%, 1180px); }
+      .section { padding: 96px 42px; }
+      .hero { padding: 52px 42px 90px; }
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 40px;
+        align-items: center;
+      }
+      .visual-led .hero-visual {
+        order: 0;
+        margin-bottom: 0;
+      }
+      .visual-led .hero-content {
+        order: -1;
+      }
+      .hero h1 { font-size: clamp(56px, 5.7vw, 78px); }
+      .hero-visual { margin-top: 0; }
+      .wall-list, .feature-list, .voice-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .flow-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .comparison { grid-template-columns: 1fr 1fr; }
+      .media-grid {
+        display: grid;
+        grid-template-columns: .92fr 1.08fr;
+        gap: 34px;
+        align-items: center;
+      }
+      .section-image { margin-top: 0; }
+      .solution-panel .big { font-size: 38px; }
+      .sticky-cta { width: min(calc(100% - 32px), 560px); }
+    }
+
+    @media (min-width: 500px) and (max-width: 600px) {
+      .page {
+        width: 390px;
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero visual-led" id="top">
+      <div class="hero-layout">
+        <div class="hero-visual reveal">
+          <img src="assets/hero-generated.png" alt="AIあそ部の日本語入りヒーロービジュアル" width="1024" height="1536" fetchpriority="high">
+        </div>
+        <div class="hero-content reveal">
+          <div class="badge">AI活用の実践コミュニティ</div>
+          <h1>画像の中のあなたへ。<span class="marker">次は、手を動かす番です。</span></h1>
+          <p class="hero-lead">AIあそ部は、AIを“知っている”で終わらせないための実践コミュニティです。</p>
+          <div class="hero-copy">
+            詳しい世界観は上のビジュアルに詰め込みました。ここから先は、気になったところだけ拾いながら読み進めてください。
+          </div>
+          <div class="cta-stack">
+            <a class="cta" href="#price">今すぐAIあそ部に参加する →</a>
+            <div class="trust-row">
+              <span>月額4,400円</span>
+              <span>いつでも退会OK</span>
+              <span>アーカイブ視聴可</span>
+            </div>
+          </div>
+          <div class="scroll-cue"><span>SCROLL</span><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white visual-section" id="empathy">
+      <div class="section-image tilt-right reveal">
+        <img src="assets/empathy-4koma.png" alt="AI活用で見るだけになってしまう悩みを描いた4コマ画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>止まるのは、あなたの意志が弱いからではありません。</h2>
+        <p class="lead">一人で始めて、一人で迷って、一人で閉じる。その流れを変えるために、AIあそ部があります。</p>
+      </div>
+    </section>
+
+    <section class="section soft visual-section">
+      <div class="section-image tilt-left reveal">
+        <img src="assets/five-walls.png" alt="AI活用で多くの人が止まる5つの壁の日本語入りビジュアル" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>壁は、先に知っておけば越えやすい。</h2>
+        <p class="lead">登録、プロンプト、出力修正、発信への接続。画像の中で「ここ自分かも」と思った場所から、一緒にほどいていきます。</p>
+      </div>
+    </section>
+
+    <section class="section white visual-section">
+      <div class="section-image tilt-right reveal">
+        <img src="assets/solution.png" alt="AIあそ部の解決策を伝える日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>学ぶ場所というより、止まらないための場所。</h2>
+        <p class="lead">説明を増やすより、手を動かす時間を増やす。AIあそ部の価値はそこにあります。</p>
+        <div class="visual-cta"><a class="cta" href="#price">参加方法を見る →</a></div>
+      </div>
+    </section>
+
+    <section class="section soft visual-section">
+      <div class="section-image tilt-left reveal">
+        <img src="assets/features.png" alt="AIあそ部でできることを説明する日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>仕組みはシンプル。だから続けやすい。</h2>
+        <p class="lead">月2回の実践会、質問チャット、アーカイブ。忙しい人でも戻ってこられる余白を残しています。</p>
+      </div>
+    </section>
+
+    <section class="section white visual-section">
+      <div class="section-image tilt-right reveal">
+        <img src="assets/before-after.png" alt="AIあそ部参加前後の変化を比較した日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>知識を足すより、実践の回数を増やす。</h2>
+        <p class="lead">小さく試して、聞いて、直す。その繰り返しでAIは“特別なもの”から“いつもの道具”に変わります。</p>
+      </div>
+    </section>
+
+    <section class="section soft visual-section">
+      <div class="section-image tilt-left reveal">
+        <img src="assets/recommend.png" alt="AIあそ部がおすすめな人と向かない人の日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>合う人には、かなり居心地がいい場所です。</h2>
+        <p class="lead">最初から速く走れる人より、「今度こそ止まりたくない」と思っている人に向いています。</p>
+      </div>
+    </section>
+
+    <section class="section white visual-section">
+      <div class="section-image tilt-right reveal">
+        <img src="assets/profile.png" alt="AIあそ部の運営者紹介の日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">補足</div>
+        <h2>運営者の考え方は、ひとつだけ。</h2>
+        <p class="lead">AIは目的ではなく、人生を豊かにする手段。だから、無理に煽らず、実践を続けられる場を作ります。</p>
+      </div>
+    </section>
+
+    <section class="section soft visual-section" id="price">
+      <div class="section-image tilt-right reveal">
+        <img src="assets/faq-price.png" alt="AIあそ部のFAQと参加方法をまとめた日本語入り画像" loading="lazy">
+      </div>
+      <div class="price-mini reveal">
+        <div class="eyebrow">参加する</div>
+        <div class="price">4,400円<small> / 月・税込</small></div>
+        <div class="limited">今月の新規参加枠：30名まで</div>
+        <div class="cta-stack">
+          <a class="cta" href="#final">今すぐAIあそ部に参加する →</a>
+          <div class="trust-row">
+            <span>在籍期間縛りなし</span>
+            <span>いつでも退会OK</span>
+            <span>初心者歓迎</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white visual-section">
+      <div class="support-copy reveal">
+        <div class="eyebrow">安心材料</div>
+        <h2>迷ったら、まず1ヶ月だけ。</h2>
+        <p class="lead">在籍期間の縛りはありません。合わなければ退会OK。まずは「止まらない環境」を試してみてください。</p>
+        <p class="micro-copy">FAQや参加方法は、直前の画像内にまとめています。</p>
+      </div>
+    </section>
+
+    <section class="section dark visual-section" id="final">
+      <div class="final-visual reveal">
+        <img src="assets/final-cta.png" alt="AIあそ部の最終CTA用日本語入り画像" loading="lazy">
+      </div>
+      <div class="support-copy reveal">
+        <div class="eyebrow">最後に</div>
+        <h2>次に必要なのは、情報ではなく一歩です。</h2>
+        <p class="lead">画像を見て少しでも「自分のことかも」と思ったら、その感覚を消さないうちにどうぞ。</p>
+      </div>
+      <div class="cta-stack reveal">
+        <a class="cta" href="#price">今すぐAIあそ部に参加する →</a>
+        <div class="trust-row">
+          <span>月額4,400円</span>
+          <span>いつでも退会OK</span>
+          <span>今月30名まで</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© AIあそ部. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <div class="sticky-cta" aria-label="固定CTA">
+    <div class="sticky-inner">
+      <div class="sticky-copy"><b>月4,400円で始める</b>縛りなし／いつでも退会OK</div>
+      <a class="sticky-button" href="#price">参加する</a>
+    </div>
+  </div>
+
+  <script>
+    const sticky = document.querySelector('.sticky-cta');
+    const reveals = document.querySelectorAll('.reveal');
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    reveals.forEach((el) => revealObserver.observe(el));
+
+    function updateScrollUi() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? window.scrollY / max : 0;
+      sticky.classList.toggle('show', window.scrollY > 620);
+    }
+
+    window.addEventListener('scroll', updateScrollUi, { passive: true });
+    window.addEventListener('resize', updateScrollUi);
+    updateScrollUi();
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      function sync() {
+        answer.style.maxHeight = item.classList.contains('open') ? `${answer.scrollHeight}px` : '0px';
+      }
+
+      button.addEventListener('click', () => {
+        item.classList.toggle('open');
+        sync();
+      });
+
+      sync();
+    });
+  </script>
+</body>
+</html>
